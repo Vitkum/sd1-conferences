@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{{ __('ui.system_name') }}</title>
+
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -13,11 +15,31 @@
                 {{ __('ui.system_name') }}
             </a>
 
-            <span class="text-white">Matas Vitkus</span>
+            @auth
+                <span class="text-white">
+                    {{ auth()->user()->name }}
+                </span>
 
-            <button class="btn btn-outline-light" disabled>
-                {{ __('ui.logout') }}
-            </button>
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit"
+                            class="btn btn-outline-light">
+                        {{ __('ui.logout') }}
+                    </button>
+                </form>
+            @else
+                <div>
+                    <a href="{{ route('login') }}"
+                       class="btn btn-outline-light me-2">
+                        {{ __('ui.login_account') }}
+                    </a>
+
+                    <a href="{{ route('register') }}"
+                       class="btn btn-outline-light">
+                        {{ __('ui.register_account') }}
+                    </a>
+                </div>
+            @endauth
         </div>
     </nav>
 

@@ -65,4 +65,7 @@ return [
     'confirm_password' => 'Pakartokite slaptažodį',
     'register_account' => 'Registruotis sistemoje',
     'registration_completed' => 'Registracija sėkminga!',
+    'login_account' => 'Prisijungti',
+    'invalid_credentials' => 'Neteisingas el. paštas arba slaptažodis.',
+    'login_message' => 'Norėdami naudotis sistema, prisijunkite arba užsiregistruokite.',
 ];
