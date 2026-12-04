@@ -20,5 +20,12 @@ return [
         'first_name' => 'Vardas',
         'last_name' => 'Pavardė',
         'email' => 'El. paštas',
+        'name' => 'Vardas ir pavardė',
+        'password' => 'Slaptažodis',
     ],
+    'confirmed' => 'Lauko „:attribute“ patvirtinimas nesutampa.',
+    'unique' => 'Ši „:attribute“ reikšmė jau naudojama.',
+    'min' => [
+    'string' => 'Laukas „:attribute“ turi turėti bent :min simbolius.',
+],
 ];

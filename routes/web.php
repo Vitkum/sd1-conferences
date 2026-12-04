@@ -7,6 +7,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Admin\ConferenceController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\RegisterController;
 
 Route::get('/', [HomeController::class, 'index']);
 
@@ -54,3 +55,9 @@ Route::get('/admin/users/{id}/edit', [UserController::class, 'edit'])
 
 Route::put('/admin/users/{id}', [UserController::class, 'update'])
     ->name('admin.users.update');
+    
+Route::get('/register', [RegisterController::class, 'create'])
+    ->name('register');
+
+Route::post('/register', [RegisterController::class, 'store'])
+    ->name('register.store');

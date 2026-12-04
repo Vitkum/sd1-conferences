@@ -60,4 +60,9 @@ return [
     'delete_confirm' => 'Ar tikrai norite ištrinti konferenciją?',
     'yes_delete' => 'Taip, ištrinti',
     'no_cancel' => 'Atšaukti',
+    'name' => 'Vardas ir pavardė',
+    'password' => 'Slaptažodis',
+    'confirm_password' => 'Pakartokite slaptažodį',
+    'register_account' => 'Registruotis sistemoje',
+    'registration_completed' => 'Registracija sėkminga!',
 ];
