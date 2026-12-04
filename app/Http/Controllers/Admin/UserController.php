@@ -4,80 +4,54 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateUserRequest;
+use App\Models\User;
 
 class UserController extends Controller
 {
-    private function users()
-    {
-        if (!session()->has('users')) {
-            session(['users' => [
-                [
-                    'id' => 1,
-                    'first_name' => 'Jonas',
-                    'last_name' => 'Jonaitis',
-                    'email' => 'jonas@example.com'
-                ],
-                [
-                    'id' => 2,
-                    'first_name' => 'Rūta',
-                    'last_name' => 'Petrauskaitė',
-                    'email' => 'ruta@example.com'
-                ],
-                [
-                    'id' => 3,
-                    'first_name' => 'Tomas',
-                    'last_name' => 'Kazlauskas',
-                    'email' => 'tomas@example.com'
-                ]
-            ]]);
-        }
-
-        return session('users');
-    }
-
     public function index()
     {
-        $users = $this->users();
+        $users = User::orderBy('name')
+            ->get()
+            ->map(function ($user) {
+                $parts = explode(' ', $user->name, 2);
+
+                return [
+                    'id' => $user->id,
+                    'first_name' => $parts[0],
+                    'last_name' => $parts[1] ?? '',
+                    'email' => $user->email
+                ];
+            });
 
         return view('admin.users.index', compact('users'));
     }
 
     public function edit($id)
     {
-        $user = collect($this->users())
-            ->firstWhere('id', (int) $id);
+        $userModel = User::findOrFail($id);
 
-        if (!$user) {
-            abort(404);
-        }
+        $parts = explode(' ', $userModel->name, 2);
+
+        $user = [
+            'id' => $userModel->id,
+            'first_name' => $parts[0],
+            'last_name' => $parts[1] ?? '',
+            'email' => $userModel->email
+        ];
 
         return view('admin.users.edit', compact('user'));
     }
 
     public function update(UpdateUserRequest $request, $id)
     {
-        $users = $this->users();
-        $found = false;
+        $user = User::findOrFail($id);
 
-        foreach ($users as &$user) {
-            if ($user['id'] == $id) {
-                $user = array_merge(
-                    $user,
-                    $request->validated()
-                );
+        $data = $request->validated();
 
-                $found = true;
-                break;
-            }
-        }
+        $user->name = $data['first_name'] . ' ' . $data['last_name'];
+        $user->email = $data['email'];
 
-        unset($user);
-
-        if (!$found) {
-            abort(404);
-        }
-
-        session(['users' => $users]);
+        $user->save();
 
         return redirect()
             ->route('admin.users.index')
