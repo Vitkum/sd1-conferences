@@ -68,4 +68,6 @@ return [
     'login_account' => 'Prisijungti',
     'invalid_credentials' => 'Neteisingas el. paštas arba slaptažodis.',
     'login_message' => 'Norėdami naudotis sistema, prisijunkite arba užsiregistruokite.',
+    'conference_finished' => 'Registracija negalima, nes konferencija jau įvyko.',
+    'already_registered' => 'Jūs jau užsiregistravote į šią konferenciją.',
 ];
